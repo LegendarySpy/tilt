@@ -1,8 +1,8 @@
-package physics
+package main
 
 import "math"
 
-type Config struct {
+type PhysicsConfig struct {
 	Gain          float64
 	Damping       float64
 	Deadzone      float64
@@ -13,7 +13,7 @@ type Config struct {
 	BoostExponent float64
 }
 
-var DefaultMouseConfig = Config{
+var DefaultMousePhysicsConfig = PhysicsConfig{
 	Gain:          2200,
 	Damping:       4.2,
 	Deadzone:      0.01,
@@ -24,7 +24,7 @@ var DefaultMouseConfig = Config{
 	BoostExponent: 1.0,
 }
 
-var DefaultWindowConfig = Config{
+var DefaultWindowPhysicsConfig = PhysicsConfig{
 	Gain:          1000,
 	Damping:       3.5,
 	Deadzone:      0.012,
@@ -35,12 +35,12 @@ var DefaultWindowConfig = Config{
 	BoostExponent: 1.35,
 }
 
-type State struct {
+type PhysicsState struct {
 	VelX float64
 	VelY float64
 }
 
-func (s *State) Step(accelX, accelY, dt float64, cfg Config) (dx, dy float64) {
+func (s *PhysicsState) Step(accelX, accelY, dt float64, cfg PhysicsConfig) (dx, dy float64) {
 	if dt <= 0 {
 		return 0, 0
 	}
@@ -85,10 +85,10 @@ func (s *State) Step(accelX, accelY, dt float64, cfg Config) (dx, dy float64) {
 	return s.VelX * dt, s.VelY * dt
 }
 
-func (s *State) BounceX(restitution float64) {
+func (s *PhysicsState) BounceX(restitution float64) {
 	s.VelX = -s.VelX * restitution
 }
 
-func (s *State) BounceY(restitution float64) {
+func (s *PhysicsState) BounceY(restitution float64) {
 	s.VelY = -s.VelY * restitution
 }

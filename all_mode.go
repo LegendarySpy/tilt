@@ -7,8 +7,6 @@ import (
 	"os/signal"
 	"syscall"
 	"time"
-
-	"mousephysics/physics"
 )
 
 func RunAllMode() error {
@@ -27,10 +25,10 @@ func RunAllMode() error {
 		return err
 	}
 
-	mouseCfg := physics.DefaultMouseConfig
-	windowCfg := physics.DefaultWindowConfig
-	mouseState := &physics.State{}
-	windowState := &physics.State{}
+	mouseCfg := DefaultMousePhysicsConfig
+	windowCfg := DefaultWindowPhysicsConfig
+	mouseState := &PhysicsState{}
+	windowState := &PhysicsState{}
 	minX, minY, maxX, maxY := MainDisplayBounds()
 	mouseX, mouseY := GetMousePosition()
 

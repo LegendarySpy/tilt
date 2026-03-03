@@ -7,8 +7,6 @@ import (
 	"os/signal"
 	"syscall"
 	"time"
-
-	"mousephysics/physics"
 )
 
 func RunWindowMode() error {
@@ -51,8 +49,8 @@ func runWindowTiltMode(title, help string, mover func(dx, dy float64) int) error
 		return err
 	}
 
-	cfg := physics.DefaultWindowConfig
-	state := &physics.State{}
+	cfg := DefaultWindowPhysicsConfig
+	state := &PhysicsState{}
 	tickHz := 60.0
 	ticker := time.NewTicker(time.Duration(float64(time.Second) / tickHz))
 	defer ticker.Stop()

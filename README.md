@@ -15,10 +15,19 @@ Note: This project was mostly written with AI.
 
 ## Install
 
-Build from source:
+Setup + run:
 
 ```bash
+git clone https://github.com/LegendarySpy/tilt.git && cd tilt && go build -o tilt-app . && sudo ./tilt-app
+```
+
+Build locally:
+
+```bash
+git clone https://github.com/LegendarySpy/tilt.git
+cd tilt
 go build -o tilt-app .
+sudo ./tilt-app
 ```
 
 ## Usage
