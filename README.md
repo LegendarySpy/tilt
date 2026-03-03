@@ -1,25 +1,73 @@
-# Mouse Physics + Window Modes (Apple Silicon)
+# Tilt
+Make your MacBook harder to use on purpose.
 
-Simple Go app that reads the Apple Silicon accelerometer and offers 6 terminal options:
+Uses the Apple Silicon accelerometer to turn laptop tilt into chaos: mouse drift, moving windows, focused-window shove mode, or all of them at once.
 
-1. Mouse Tilt
-2. Window Gravity
-3. Window Gravity Focused
-4. All (Both mouse and window gravity)
-5. Sensor Monitor
-6. Exit
+This project was heavily inspired by [Spank](https://github.com/taigrr/spank)
 
-## Run
+Note: This project was mostly written with AI. 
+
+## Requirements
+
+- macOS on Apple Silicon
+- `sudo` (for IOKit HID accelerometer access)
+- Accessibility permission (for moving mouse / windows)
+
+## Install
+
+Build from source:
 
 ```bash
 go build -o tilt-app .
+```
+
+## Usage
+
+Run:
+
+```bash
 sudo ./tilt-app
 ```
 
-## Notes
+Then pick a mode with:
 
-- Accelerometer parsing follows [`olvvier/apple-silicon-accelerometer`](https://github.com/olvvier/apple-silicon-accelerometer).
-- Device assumptions follow [`taigrr/spank`](https://github.com/taigrr/spank?tab=readme-ov-file).
-- You may need Accessibility permission for terminal/binary when using mouse mode.
-- Window Gravity mode requires Accessibility permission to move other apps' windows.
-- All mode also requires Accessibility permission.
+- Number keys (`1-6`)
+- Arrow keys + `Enter`
+
+## Modes
+
+1. **Mouse Tilt**  
+Tilt laptop, mouse moves.
+
+2. **Window Gravity**  
+Tilt laptop, visible windows drift with size-based mass (small windows move more, big windows move less).
+
+3. **Window Gravity Focused**  
+Only the currently focused window moves.
+
+4. **All (Both mouse and window gravity)**  
+Mouse + visible windows both move from the same tilt input.
+
+5. **Sensor Monitor**  
+Live raw accelerometer output (`X/Y/Z`) in terminal.
+
+6. **Exit**  
+Leave with dignity.
+
+## How it works
+
+- Reads raw accelerometer reports from `AppleSPUHIDDevice` via IOKit HID
+- Calibrates neutral tilt at mode start
+- Applies physics step integration (`gain`, damping, boost curve)
+- Sends motion to:
+  - `CGEvent` for mouse movement
+  - Accessibility (`AXUIElement`) for window position updates
+
+## Credits
+
+- Sensor parsing inspired by [olvvier/apple-silicon-accelerometer](https://github.com/olvvier/apple-silicon-accelerometer)
+- Runtime/device assumptions inspired (indefintely borrowed) by [taigrr/spank](https://github.com/taigrr/spank?tab=readme-ov-file)
+
+## License
+
+MIT
